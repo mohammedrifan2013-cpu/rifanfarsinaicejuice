@@ -22,7 +22,7 @@ export default function Home(){
   setLoading(true);setMessage('');
   const table=tab==='products'?'products':tab==='materials'?'raw_materials':tab==='customers'?'customers':tab==='expenses'?'expenses':tab==='freezer'?'freezer_logs':null;
   if(table){
-   const {data,error}=await db.from(table).select('*').order('created_at',{ascending:false}).limit(100);
+   const sortKey=table==='expenses'?'expense_date':table==='freezer_logs'?'logged_at':'created_at';\n   const {data,error}=await db.from(table).select('*').order(sortKey,{ascending:false}).limit(100);
    if(error)setMessage(error.message);else setRows(data||[]);
   }else{
    const names=['products','raw_materials','customers','expenses','production_batches','sales_invoices'];
